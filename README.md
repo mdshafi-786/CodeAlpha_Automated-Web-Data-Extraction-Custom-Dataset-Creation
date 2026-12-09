@@ -2,6 +2,16 @@
 
 This project extracts structured book catalog data from [https://books.toscrape.com/](https://books.toscrape.com/) using **Python**, **Requests**, **BeautifulSoup4**, **lxml**, and **pandas**, and transforms the raw scraped data into custom, analysis-ready datasets.
 
+## Architecture
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the full system architecture, pipeline flowchart, module responsibilities, and dataset lineage.
+
+```text
+books.toscrape.com ──▶ src/scraper.py ──▶ data/raw_books.{csv,json} ──▶ src/dataset_builder.py ──▶ books_cleaned.csv
+                                                                                                ├──▶ category_summary.csv
+                                                                                                └──▶ top_rated_affordable_books.csv
+```
+
 ## Project Structure
 
 ```text
